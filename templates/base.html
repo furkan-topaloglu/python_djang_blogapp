@@ -1,0 +1,20 @@
+<!-- Bütün sayfaların ortak alanı burası -->
+{% load static %}
+<!-- Böyle yaparak static yani css dosyalarını kullanabiliriz -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Blogapp{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}" />
+  </head>
+  <body>
+    {% include "partials/_navbar.html" %} {% block content %} {% endblock %}
+
+    <script src="{% static 'blog/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/base.js' %}"></script>
+    {% block js_files %} {% endblock %}
+  </body>
+</html>
